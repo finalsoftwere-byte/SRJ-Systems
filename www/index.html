@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com https://api.openweathermap.org https://ipapi.co 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content: https:; connect-src 'self' https://api.openweathermap.org https://ip-api.com;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="css/index.css">
+    <title>SRJ Systems</title>
+</head>
+<body>
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="splashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea"/>
+                            <stop offset="100%" style="stop-color:#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="58" fill="url(#splashGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <circle cx="60" cy="60" r="45" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+                    <text x="60" y="55" text-anchor="middle" font-size="32" font-weight="800" fill="white" font-family="Segoe UI,sans-serif" letter-spacing="4">SRJ</text>
+                    <text x="60" y="75" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.7)" font-family="Segoe UI,sans-serif" letter-spacing="6">SYSTEMS</text>
+                    <circle cx="60" cy="60" r="58" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-dasharray="8 4" class="splash-ring-rotate"/>
+                </svg>
+            </div>
+            <h1 class="splash-title">SRJ Systems</h1>
+            <p class="splash-tagline">Smart Tools for Smart People</p>
+            <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+            <p class="splash-credit">Design &amp; Developed By <strong>JS Creations</strong></p>
+        </div>
+    </div>
+
+    <div id="mainApp" class="main-app" style="display:none;">
+        <div class="top-bar">
+            <div class="top-bar-logo">
+                <svg width="32" height="32" viewBox="0 0 120 120">
+                    <defs><linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#667eea"/><stop offset="100%" style="stop-color:#764ba2"/></linearGradient></defs>
+                    <circle cx="60" cy="60" r="58" fill="url(#lg2)"/>
+                    <text x="60" y="68" text-anchor="middle" font-size="38" font-weight="800" fill="white" font-family="Segoe UI,sans-serif" letter-spacing="3">SRJ</text>
+                </svg>
+                <span class="top-bar-title">SRJ Systems</span>
+            </div>
+            <div class="top-bar-actions">
+                <button class="top-bar-icon" onclick="openSettings()" title="Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="weather-widget" id="weatherWidget">
+            <div class="weather-loading" id="weatherLoading"><div class="weather-spinner"></div><span>Loading weather...</span></div>
+            <div class="weather-content" id="weatherContent" style="display:none;">
+                <div class="weather-left">
+                    <span class="weather-icon" id="weatherIcon">&#x1F324;&#xFE0F;</span>
+                    <div class="weather-temp-wrap"><span class="weather-temp" id="weatherTemp">--</span><span class="weather-unit" id="weatherUnit">&deg;C</span></div>
+                </div>
+                <div class="weather-right">
+                    <span class="weather-city" id="weatherCity">--</span>
+                    <span class="weather-desc" id="weatherDesc">--</span>
+                    <div class="weather-details">
+                        <span id="weatherHumidity">&#x1F4A7; --%</span>
+                        <span id="weatherWind">&#x1F4A8; -- km/h</span>
+                        <span id="weatherFeels">Feels --&deg;</span>
+                    </div>
+                </div>
+                <button class="weather-refresh-btn" onclick="fetchWeather()" title="Refresh">&#x21BB;</button>
+            </div>
+            <div class="weather-error" id="weatherError" style="display:none;"><span>&#x26A0;&#xFE0F; Weather unavailable</span><button class="weather-retry-btn" onclick="fetchWeather()">Retry</button></div>
+        </div>
+
+        <div class="tab-nav-wrap">
+            <div class="tab-nav" id="tabNav">
+                <button class="tab-btn active" data-tab="stopwatch" onclick="switchTab('stopwatch')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/><path d="M12 2v2"/></svg><span>Stopwatch</span>
+                </button>
+                <button class="tab-btn" data-tab="timer" onclick="switchTab('timer')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2h4"/><path d="M12 14V10"/><circle cx="12" cy="14" r="8"/></svg><span>Timer</span>
+                </button>
+                <button class="tab-btn" data-tab="pomodoro" onclick="switchTab('pomodoro')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span>Pomodoro</span>
+                </button>
+                <button class="tab-btn" data-tab="alarm" onclick="switchTab('alarm')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Alarm</span>
+                </button>
+                <button class="tab-btn" data-tab="worldclock" onclick="switchTab('worldclock')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>World</span>
+                </button>
+                <button class="tab-btn" data-tab="calculator" onclick="switchTab('calculator')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg><span>Calc</span>
+                </button>
+                <button class="tab-btn" data-tab="notes" onclick="switchTab('notes')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Notes</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="tab-stopwatch" class="tab-content active">
+            <div class="stopwatch-container">
+                <div class="time-ring">
+                    <svg class="progress-ring" width="260" height="260" viewBox="0 0 260 260">
+                        <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#667eea"/><stop offset="100%" style="stop-color:#f093fb"/></linearGradient></defs>
+                        <circle class="progress-ring-bg" cx="130" cy="130" r="120"/>
+                        <circle id="progressCircle" class="progress-ring-circle" cx="130" cy="130" r="120"/>
+                    </svg>
+                    <div class="time-display">
+                        <span id="sw-hours">00</span><span class="sep">:</span><span id="sw-minutes">00</span><span class="sep">:</span><span id="sw-seconds">00</span><span class="sep-dot">.</span><span id="sw-ms" class="ms">00</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="swLapBtn" class="ctrl-btn ctrl-lap" onclick="swLap()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></button>
+                    <button id="swStartBtn" class="ctrl-btn ctrl-start" onclick="swStart()"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    <button id="swStopBtn" class="ctrl-btn ctrl-stop" style="display:none;" onclick="swStop()"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+                    <button id="swResetBtn" class="ctrl-btn ctrl-reset" onclick="swReset()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+                </div>
+                <div class="laps-container" id="swLapsContainer" style="display:none;">
+                    <div class="laps-header-row"><h3 class="laps-title">Laps</h3><button class="laps-clear-btn" onclick="swClearLaps()">Clear</button></div>
+                    <div class="laps-header"><span>#</span><span>Lap Time</span><span>Total</span></div>
+                    <ul id="swLapsList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-timer" class="tab-content">
+            <div class="timer-container">
+                <div class="timer-set" id="timerSet">
+                    <div class="timer-input-group"><label>Hours</label><input type="number" id="timerHours" min="0" max="23" value="0" class="timer-input"></div>
+                    <span class="timer-colon">:</span>
+                    <div class="timer-input-group"><label>Minutes</label><input type="number" id="timerMinutes" min="0" max="59" value="5" class="timer-input"></div>
+                    <span class="timer-colon">:</span>
+                    <div class="timer-input-group"><label>Seconds</label><input type="number" id="timerSeconds" min="0" max="59" value="0" class="timer-input"></div>
+                </div>
+                <div class="timer-presets">
+                    <button class="preset-btn" onclick="setPreset(0,1,0)">1 min</button>
+                    <button class="preset-btn" onclick="setPreset(0,3,0)">3 min</button>
+                    <button class="preset-btn" onclick="setPreset(0,5,0)">5 min</button>
+                    <button class="preset-btn" onclick="setPreset(0,10,0)">10 min</button>
+                    <button class="preset-btn" onclick="setPreset(0,15,0)">15 min</button>
+                    <button class="preset-btn" onclick="setPreset(0,30,0)">30 min</button>
+                    <button class="preset-btn" onclick="setPreset(1,0,0)">1 hr</button>
+                    <button class="preset-btn" onclick="setPreset(2,0,0)">2 hr</button>
+                </div>
+                <div class="time-ring timer-ring" id="timerRing" style="display:none;">
+                    <svg class="progress-ring" width="260" height="260" viewBox="0 0 260 260">
+                        <defs><linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f093fb"/><stop offset="100%" style="stop-color:#f5576c"/></linearGradient></defs>
+                        <circle class="progress-ring-bg" cx="130" cy="130" r="120"/>
+                        <circle id="timerProgressCircle" class="progress-ring-circle timer-progress" cx="130" cy="130" r="120"/>
+                    </svg>
+                    <div class="time-display timer-display">
+                        <span id="tm-hours">00</span><span class="sep">:</span><span id="tm-minutes">05</span><span class="sep">:</span><span id="tm-seconds">00</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="tmStartBtn" class="ctrl-btn ctrl-start" onclick="tmStart()"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    <button id="tmStopBtn" class="ctrl-btn ctrl-stop" style="display:none;" onclick="tmStop()"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+                    <button id="tmResetBtn" class="ctrl-btn ctrl-reset" onclick="tmReset()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-pomodoro" class="tab-content">
+            <div class="pomodoro-container">
+                <div class="pomodoro-mode-tabs">
+                    <button class="pomo-mode-btn active" onclick="setPomoMode('work')" id="btnPomoWork">&#x1F4BC; Focus</button>
+                    <button class="pomo-mode-btn" onclick="setPomoMode('short')" id="btnPomoShort">&#x2615; Short Break</button>
+                    <button class="pomo-mode-btn" onclick="setPomoMode('long')" id="btnPomoLong">&#x1F634; Long Break</button>
+                </div>
+                <div class="pomo-session-count">Session <span id="pomoSession">1</span> of 4</div>
+                <div class="time-ring pomo-ring">
+                    <svg class="progress-ring" width="240" height="240" viewBox="0 0 240 240">
+                        <circle class="progress-ring-bg" cx="120" cy="120" r="110"/>
+                        <circle id="pomoProgressCircle" class="progress-ring-circle pomo-progress" cx="120" cy="120" r="110"/>
+                    </svg>
+                    <div class="time-display pomo-display">
+                        <span id="pomo-minutes">25</span><span class="sep">:</span><span id="pomo-seconds">00</span>
+                    </div>
+                </div>
+                <div class="pomo-label" id="pomoLabel">Time to focus!</div>
+                <div class="controls">
+                    <button id="pomoStartBtn" class="ctrl-btn ctrl-start" onclick="pomoStart()"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    <button id="pomoStopBtn" class="ctrl-btn ctrl-stop" style="display:none;" onclick="pomoStop()"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+                    <button class="ctrl-btn ctrl-reset" onclick="pomoReset()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+                </div>
+                <div class="pomo-stats">
+                    <div class="pomo-stat"><span class="pomo-stat-val" id="pomoTotalFocus">0</span><span class="pomo-stat-lbl">Focus Sessions</span></div>
+                    <div class="pomo-stat"><span class="pomo-stat-val" id="pomoTotalMins">0</span><span class="pomo-stat-lbl">Minutes</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-alarm" class="tab-content">
+            <div class="alarm-container">
+                <div class="alarm-add-section">
+                    <h3 class="section-title">&#x23F0; Add Alarm</h3>
+                    <div class="alarm-time-input">
+                        <input type="time" id="alarmTimeInput" class="alarm-input">
+                        <input type="text" id="alarmLabel" class="alarm-label-input" placeholder="Label (optional)">
+                    </div>
+                    <div class="alarm-days">
+                        <button class="day-btn" data-day="0">Su</button>
+                        <button class="day-btn" data-day="1">Mo</button>
+                        <button class="day-btn" data-day="2">Tu</button>
+                        <button class="day-btn" data-day="3">We</button>
+                        <button class="day-btn" data-day="4">Th</button>
+                        <button class="day-btn" data-day="5">Fr</button>
+                        <button class="day-btn" data-day="6">Sa</button>
+                    </div>
+                    <button class="alarm-add-btn" onclick="addAlarm()">+ Add Alarm</button>
+                </div>
+                <div class="alarm-list" id="alarmList">
+                    <p class="alarm-empty" id="alarmEmpty">No alarms set</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-worldclock" class="tab-content">
+            <div class="worldclock-container">
+                <div class="wc-local">
+                    <div class="wc-local-top">
+                        <h3>&#x1F4CD; Local Time</h3>
+                        <div class="wc-local-date" id="localDate">---</div>
+                    </div>
+                    <div class="wc-time" id="localTime">--:--:--</div>
+                </div>
+                <div class="wc-list" id="wcList"></div>
+            </div>
+        </div>
+
+        <div id="tab-calculator" class="tab-content">
+            <div class="calc-container">
+                <div class="calc-display">
+                    <div class="calc-expression" id="calcExpr"></div>
+                    <div class="calc-value" id="calcVal">0</div>
+                </div>
+                <div class="calc-history" id="calcHistory"></div>
+                <div class="calc-grid">
+                    <button class="calc-btn calc-fn" onclick="calcAction('AC')">AC</button>
+                    <button class="calc-btn calc-fn" onclick="calcAction('+/-')">+/-</button>
+                    <button class="calc-btn calc-fn" onclick="calcAction('%')">%</button>
+                    <button class="calc-btn calc-op" onclick="calcAction('div')">&divide;</button>
+                    <button class="calc-btn" onclick="calcAction('7')">7</button>
+                    <button class="calc-btn" onclick="calcAction('8')">8</button>
+                    <button class="calc-btn" onclick="calcAction('9')">9</button>
+                    <button class="calc-btn calc-op" onclick="calcAction('mul')">&#x00D7;</button>
+                    <button class="calc-btn" onclick="calcAction('4')">4</button>
+                    <button class="calc-btn" onclick="calcAction('5')">5</button>
+                    <button class="calc-btn" onclick="calcAction('6')">6</button>
+                    <button class="calc-btn calc-op" onclick="calcAction('sub')">&#x2212;</button>
+                    <button class="calc-btn" onclick="calcAction('1')">1</button>
+                    <button class="calc-btn" onclick="calcAction('2')">2</button>
+                    <button class="calc-btn" onclick="calcAction('3')">3</button>
+                    <button class="calc-btn calc-op" onclick="calcAction('add')">+</button>
+                    <button class="calc-btn calc-zero" onclick="calcAction('0')">0</button>
+                    <button class="calc-btn" onclick="calcAction('dot')">.</button>
+                    <button class="calc-btn calc-op calc-eq" onclick="calcAction('eq')">=</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-notes" class="tab-content">
+            <div class="notes-container">
+                <div class="notes-toolbar">
+                    <h3 class="section-title">&#x1F4DD; Quick Notes</h3>
+                    <div class="notes-actions">
+                        <button class="notes-btn" onclick="addNote()">+ New</button>
+                        <button class="notes-btn notes-btn-danger" onclick="clearNotes()">Clear All</button>
+                    </div>
+                </div>
+                <div id="notesList" class="notes-list"></div>
+                <div class="note-editor" id="noteEditor" style="display:none;">
+                    <input type="text" id="noteTitle" class="note-title-input" placeholder="Note title...">
+                    <textarea id="noteBody" class="note-body-input" placeholder="Write your note here..."></textarea>
+                    <div class="note-editor-actions">
+                        <button class="notes-btn" onclick="saveNote()">&#x1F4BE; Save</button>
+                        <button class="notes-btn notes-btn-danger" onclick="cancelNote()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <div class="footer-line"></div>
+            <p class="credit">Design &amp; Developed By</p>
+            <p class="credit-name">JS Creations</p>
+            <p class="credit-ver">v3.0</p>
+        </footer>
+    </div>
+
+    <div id="settingsPanel" class="settings-panel">
+        <div class="settings-header">
+            <h2>&#x2699;&#xFE0F; Settings</h2>
+            <button class="settings-close" onclick="closeSettings()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="settings-body">
+            <div class="settings-group">
+                <h3 class="settings-group-title">Appearance</h3>
+                <div class="settings-item"><span>Theme</span>
+                    <select id="themeSelect" onchange="changeTheme(this.value)">
+                        <option value="dark">Dark Purple</option>
+                        <option value="midnight">Midnight Blue</option>
+                        <option value="emerald">Emerald Green</option>
+                        <option value="sunset">Sunset Orange</option>
+                        <option value="rose">Rose Pink</option>
+                        <option value="light">Light</option>
+                    </select>
+                </div>
+                <div class="settings-item"><span>Show Milliseconds</span><label class="switch"><input type="checkbox" id="showMsToggle" checked onchange="toggleMs()"><span class="slider"></span></label></div>
+            </div>
+            <div class="settings-group">
+                <h3 class="settings-group-title">Alerts</h3>
+                <div class="settings-item"><span>Vibrate on Lap</span><label class="switch"><input type="checkbox" id="vibrateToggle" checked onchange="saveSettings()"><span class="slider"></span></label></div>
+                <div class="settings-item"><span>Sound on Timer End</span><label class="switch"><input type="checkbox" id="soundToggle" checked onchange="saveSettings()"><span class="slider"></span></label></div>
+            </div>
+            <div class="settings-group">
+                <h3 class="settings-group-title">Weather</h3>
+                <div class="settings-item"><span>Temperature Unit</span>
+                    <select id="tempUnitSelect" onchange="changeTempUnit(this.value)"><option value="C">Celsius</option><option value="F">Fahrenheit</option></select>
+                </div>
+                <div class="settings-item"><span>Show Weather</span><label class="switch"><input type="checkbox" id="showWeatherToggle" checked onchange="toggleWeather()"><span class="slider"></span></label></div>
+            </div>
+            <div class="settings-group">
+                <h3 class="settings-group-title">Pomodoro</h3>
+                <div class="settings-item"><span>Focus Duration (min)</span><input type="number" id="pomoWorkMins" value="25" min="1" max="60" class="settings-num-input" onchange="saveSettings()"></div>
+                <div class="settings-item"><span>Short Break (min)</span><input type="number" id="pomoShortMins" value="5" min="1" max="30" class="settings-num-input" onchange="saveSettings()"></div>
+                <div class="settings-item"><span>Long Break (min)</span><input type="number" id="pomoLongMins" value="15" min="1" max="60" class="settings-num-input" onchange="saveSettings()"></div>
+            </div>
+            <div class="settings-group">
+                <h3 class="settings-group-title">About</h3>
+                <div class="about-card">
+                    <svg width="48" height="48" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="url(#splashGrad)"/><text x="60" y="68" text-anchor="middle" font-size="38" font-weight="800" fill="white" font-family="Segoe UI,sans-serif" letter-spacing="3">SRJ</text></svg>
+                    <div class="about-info"><strong>SRJ Systems v3.0</strong><span>Design &amp; Developed By</span><span style="color:#667eea;font-weight:600;">JS Creations</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="settings-overlay" id="settingsOverlay" onclick="closeSettings()"></div>
+
+    <div class="alarm-ringing-overlay" id="alarmRingingOverlay" style="display:none;">
+        <div class="alarm-ringing-content">
+            <div class="alarm-ringing-icon">&#x23F0;</div>
+            <h2 id="alarmRingingLabel">Alarm!</h2>
+            <p id="alarmRingingTime">--:--</p>
+            <button class="alarm-dismiss-btn" onclick="dismissAlarm()">Dismiss</button>
+            <button class="alarm-snooze-btn" onclick="snoozeAlarm()">Snooze 5 min</button>
+        </div>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
